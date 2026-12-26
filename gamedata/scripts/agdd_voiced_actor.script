@@ -1378,6 +1378,10 @@ function get_item_type(sec)
 end
 
 function actor_on_item_before_use(obj)
+    if not obj then
+        return
+    end
+
     local sec       = obj:section()
     local item_type = get_item_type(sec)
     if not item_type then
